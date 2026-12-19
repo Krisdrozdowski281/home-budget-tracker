@@ -6,4 +6,4 @@ export const LOGOS: Record<string, string> = Object.fromEntries(
 );
 
 /** Logos drawn as a whole app-icon tile (wordmark on the brand colour), shown edge to edge. */
-export const FULL_TILE_LOGOS = new Set(['primevideo', 'amazonprime', 'amazonmusic']);
+export const FULL_TILE_LOGOS = new Set(['primevideo', 'amazonprime', 'amazonmusic', 'hbomax']);

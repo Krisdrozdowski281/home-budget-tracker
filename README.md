@@ -23,7 +23,7 @@ No account, no bank connection, no ads, no server: everything is stored on the d
   to your entries when they are due. Pause, change or stop them any time; past entries stay.
 - **Overview** of the month: what is left, bills still due, where the money went, what is due next, and recent entries.
 - **Insights:** spending by category, income and spending for the last six months (with a table view), and monthly budgets per category.
-- **Light and dark theme**, or follow the phone.
+- **Light and dark theme**: one tap on the moon or sun at the top of any screen, or follow the phone in Settings.
 - **Export to CSV** for Excel, Google Sheets or Numbers, and **backup and restore** as a JSON file.
 
 ## Run it
@@ -54,9 +54,13 @@ After the first visit it works without a connection.
 
 The Android app is the same web app wrapped with [Capacitor](https://capacitorjs.com). The project lives in `android/`.
 
-**Easiest: let GitHub build it.** Every push and pull request runs the *CI* workflow, which builds a debug APK.
-Open the run under the repository's **Actions** tab and download the `home-budget-debug-apk` artifact.
-Unzip it, copy `app-debug.apk` to your phone and open it. Android asks you to allow installing from that source the first time.
+**Easiest: download the test build.** On an Android phone, open
+[home-budget.apk](https://github.com/Krisdrozdowski281/home-budget-tracker/releases/download/preview/home-budget.apk)
+(no GitHub account needed) and open the downloaded file. Android asks you to allow installing from your browser the first time.
+The CI workflow rebuilds it on every push, and a newer build installs over the old one and keeps your data,
+because debug builds are signed with the fixed test key in `android/app/debug.keystore`.
+
+The same APK is also attached to each CI run as the `home-budget-debug-apk` artifact under the **Actions** tab.
 
 **On your own computer** you need Android Studio (it brings the Android SDK and Java 21):
 

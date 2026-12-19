@@ -67,6 +67,7 @@ export const SERVICES: Service[] = [
   { id: 'disneyplus', name: 'Disney+', group: 'Video & TV', logo: null, letters: 'D+', color: '#0B1C6B', price: 1199, plan: 'Standard', categoryId: 'subscriptions' },
   { id: 'amazonprime', name: 'Amazon Prime', group: 'Video & TV', logo: 'amazonprime', price: 899, plan: 'Monthly, includes Prime Video', categoryId: 'subscriptions' },
   { id: 'primevideo', name: 'Prime Video', group: 'Video & TV', logo: 'primevideo', price: 799, plan: 'Prime Video only', categoryId: 'subscriptions' },
+  { id: 'hbomax', name: 'HBO Max', group: 'Video & TV', logo: 'hbomax', price: 999, plan: 'Standard', categoryId: 'subscriptions' },
   { id: 'appletv', name: 'Apple TV', group: 'Video & TV', logo: 'appletv', price: 999, plan: 'Monthly', categoryId: 'subscriptions' },
   { id: 'youtube', name: 'YouTube Premium', group: 'Video & TV', logo: 'youtube', price: 1299, plan: 'Individual', categoryId: 'subscriptions' },
   { id: 'now', name: 'NOW', group: 'Video & TV', logo: 'now', price: 799, plan: 'Entertainment', categoryId: 'subscriptions' },

@@ -1,3 +1,4 @@
+import { ThemeToggle } from '../components/ThemeToggle';
 import { useState } from 'react';
 import type { ScreenProps } from '../App';
 import { MonthSwitch } from '../components/MonthSwitch';
@@ -38,6 +39,7 @@ export function Activity({ data, today, month, setMonth, open, categoryFilter, s
     <div className="screen">
       <header className="top">
         <h1>Activity</h1>
+        <ThemeToggle setting={data.settings.theme} />
       </header>
       {!q && <MonthSwitch month={month} onChange={setMonth} latest={monthOf(today)} />}
 

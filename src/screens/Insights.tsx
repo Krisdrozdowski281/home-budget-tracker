@@ -1,3 +1,4 @@
+import { ThemeToggle } from '../components/ThemeToggle';
 import type { ScreenProps } from '../App';
 import { CategoryBars, MonthBars } from '../components/Charts';
 import { MonthSwitch } from '../components/MonthSwitch';
@@ -17,6 +18,7 @@ export function Insights({ data, today, month, setMonth, open, onCategory }: Scr
     <div className="screen">
       <header className="top">
         <h1>Insights</h1>
+        <ThemeToggle setting={data.settings.theme} />
       </header>
       <MonthSwitch month={month} onChange={setMonth} latest={monthOf(today)} />
 

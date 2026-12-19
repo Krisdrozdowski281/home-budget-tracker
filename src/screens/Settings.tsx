@@ -1,3 +1,4 @@
+import { ThemeToggle } from '../components/ThemeToggle';
 import { useRef, useState } from 'react';
 import { TextField } from '../components/Fields';
 import { Sheet } from '../components/Sheet';
@@ -74,6 +75,7 @@ export function Settings({ data, today }: { data: AppData; today: string }) {
     <div className="screen">
       <header className="top">
         <h1>Settings</h1>
+        <ThemeToggle setting={data.settings.theme} />
       </header>
 
       <section className="card">

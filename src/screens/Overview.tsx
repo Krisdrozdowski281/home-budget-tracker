@@ -1,3 +1,4 @@
+import { ThemeToggle } from '../components/ThemeToggle';
 import type { ScreenProps } from '../App';
 import { MonthSwitch } from '../components/MonthSwitch';
 import type { Tab } from '../components/NavBar';
@@ -31,9 +32,12 @@ export function Overview({ data, today, month, setMonth, open, onCategory, onTab
     <div className="screen">
       <header className="top">
         <h1>Overview</h1>
-        <button type="button" className="icon-btn" aria-label="Settings" onClick={() => onTab('settings')}>
-          <Icon name="gear" />
-        </button>
+        <div className="top-actions">
+          <ThemeToggle setting={data.settings.theme} />
+          <button type="button" className="icon-btn" aria-label="Settings" onClick={() => onTab('settings')}>
+            <Icon name="gear" />
+          </button>
+        </div>
       </header>
       <MonthSwitch month={month} onChange={setMonth} latest={monthOf(today)} />
 

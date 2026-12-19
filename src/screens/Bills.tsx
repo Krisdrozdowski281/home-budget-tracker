@@ -1,3 +1,4 @@
+import { ThemeToggle } from '../components/ThemeToggle';
 import type { ScreenProps } from '../App';
 import { ServiceLogo } from '../components/Visuals';
 import { formatShort } from '../lib/dates';
@@ -51,6 +52,7 @@ export function Bills({ data, today, open }: ScreenProps) {
     <div className="screen">
       <header className="top">
         <h1>Bills</h1>
+        <ThemeToggle setting={data.settings.theme} />
       </header>
 
       <div className="stat-row">

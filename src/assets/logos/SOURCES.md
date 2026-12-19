@@ -6,6 +6,7 @@ Brand names and logos belong to their owners and are shown only to identify each
 | --- | --- | --- |
 | netflix.svg | Netflix | simple-icons 16.x (CC0) |
 | primevideo.svg | Prime Video | simple-icons 13.x (CC0), set on a tile |
+| hbomax.svg | HBO Max | simple-icons 16.x HBO mark (CC0), set on a tile |
 | amazonprime.svg | Amazon Prime | simple-icons 13.x (CC0), set on a tile |
 | appletv.svg | Apple TV | simple-icons 16.x (CC0) |
 | youtube.svg | YouTube | simple-icons 16.x (CC0) |
