@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark phone setting: the window behind the app matches the dark theme, so opening it does not flash light. -->
+    <color name="appBackground">#121211</color>
+</resources>
