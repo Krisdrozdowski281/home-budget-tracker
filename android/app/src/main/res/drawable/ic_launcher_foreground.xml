@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher mark: three cards on the dark background, kept inside the adaptive icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:scaleX="0.2" android:scaleY="0.2" android:translateX="2.8" android:translateY="3.6">
+        <group android:rotation="-8" android:pivotX="256" android:pivotY="220">
+            <path android:pathData="M154,132h204a36,36 0,0 1,36,36v104a36,36 0,0 1,-36,36h-204a36,36 0,0 1,-36,-36v-104a36,36 0,0 1,36,-36z" android:fillColor="#E7E4FF" />
+        </group>
+        <group android:rotation="4" android:pivotX="256" android:pivotY="274">
+            <path android:pathData="M154,186h204a36,36 0,0 1,36,36v104a36,36 0,0 1,-36,36h-204a36,36 0,0 1,-36,-36v-104a36,36 0,0 1,36,-36z" android:fillColor="#FFF1C7" />
+        </group>
+        <group>
+            <path android:pathData="M154,236h204a36,36 0,0 1,36,36v78a36,36 0,0 1,-36,36h-204a36,36 0,0 1,-36,-36v-78a36,36 0,0 1,36,-36z" android:fillColor="#FFFFFF" />
+            <path android:pathData="M172,270h24a20,20 0,0 1,20,20v24a20,20 0,0 1,-20,20h-24a20,20 0,0 1,-20,-20v-24a20,20 0,0 1,20,-20z" android:fillColor="#DDF5E5" />
+            <path android:pathData="M168,302l12,12l22,-24" android:strokeColor="#17703F" android:strokeWidth="12" android:strokeLineCap="round" android:strokeLineJoin="round" />
+            <path android:pathData="M248,282h102a8,8 0,0 1,8,8v0a8,8 0,0 1,-8,8h-102a8,8 0,0 1,-8,-8v-0a8,8 0,0 1,8,-8z" android:fillColor="#1A1A1A" />
+            <path android:pathData="M247,308h62a7,7 0,0 1,7,7v0a7,7 0,0 1,-7,7h-62a7,7 0,0 1,-7,-7v-0a7,7 0,0 1,7,-7z" android:fillColor="#B9B8B1" />
+        </group>
+    </group>
+</vector>
