@@ -12,8 +12,22 @@ import { ServiceLogo } from './Visuals';
 
 interface Choice {
   service: Service;
+  plan: string;
   amount: string;
   startDate: string;
+}
+
+/** "Netflix (Premium)" when the service has plans to choose from, otherwise just the service's name. */
+function regularName(c: Choice): string {
+  return c.service.plans?.length ? `${c.service.name} (${c.plan})` : c.service.name;
+}
+
+function listLine(s: Service): string {
+  if (s.plans && s.plans.length > 1) {
+    const from = Math.min(...s.plans.map((p) => p.price));
+    return `${s.plans.length} plans · from ${formatMoney(from)} a month`;
+  }
+  return s.price === null ? s.plan : `${s.plan} · ${formatMoney(s.price)} a month`;
 }
 
 /** Pick subscriptions and bills from a list of popular UK services, then confirm price and date for each. */
@@ -42,7 +56,7 @@ export function ServicePicker({ data, onClose, onCustom }: { data: AppData; onCl
     const today = todayKey();
     setChoices(picked.map((id) => {
       const service = SERVICES.find((s) => s.id === id)!;
-      return { service, amount: toInput(service.price), startDate: today };
+      return { service, plan: service.plan, amount: toInput(service.price), startDate: today };
     }));
     setStep('confirm');
   };
@@ -53,9 +67,9 @@ export function ServicePicker({ data, onClose, onCustom }: { data: AppData; onCl
     setTried(true);
     if (choices.some((c) => !parseMoney(c.amount))) return;
     for (const c of choices) {
-      actions.addRegular({ kind: 'expense', name: c.service.name, amount: parseMoney(c.amount)!, categoryId: c.service.categoryId, frequency: 'monthly', startDate: c.startDate, serviceId: c.service.id });
+      actions.addRegular({ kind: 'expense', name: regularName(c), amount: parseMoney(c.amount)!, categoryId: c.service.categoryId, frequency: 'monthly', startDate: c.startDate, serviceId: c.service.id });
     }
-    showToast(choices.length === 1 ? `${choices[0].service.name} added.` : `${choices.length} subscriptions added.`);
+    showToast(choices.length === 1 ? `${regularName(choices[0])} added.` : `${choices.length} subscriptions added.`);
     onClose();
   };
 
@@ -69,16 +83,25 @@ export function ServicePicker({ data, onClose, onCustom }: { data: AppData; onCl
             save();
           }}
         >
-          <p className="field-hint">Prices are typical UK monthly prices. Change them to match your bill, and pick the date of the next payment.</p>
+          <p className="field-hint">Pick your plan. Prices are typical UK monthly prices: change them to match your bill, and pick the date of the next payment.</p>
           {choices.map((c) => (
             <section key={c.service.id} className="confirm-card">
               <div className="service-head">
                 <ServiceLogo serviceId={c.service.id} size="lg" />
                 <div>
                   <div className="row-title">{c.service.name}</div>
-                  <div className="row-sub">{c.service.plan}</div>
+                  <div className="row-sub">{c.plan}</div>
                 </div>
               </div>
+              {c.service.plans && c.service.plans.length > 1 && (
+                <div className="chips plan-chips" role="group" aria-label={`${c.service.name} plan`}>
+                  {c.service.plans.map((p) => (
+                    <button key={p.name} type="button" className="chip" aria-pressed={c.plan === p.name} onClick={() => update(c.service.id, { plan: p.name, amount: toInput(p.price) })}>
+                      {p.name} · {formatMoney(p.price)}
+                    </button>
+                  ))}
+                </div>
+              )}
               <div className="two-col">
                 <MoneyField label="Monthly price" value={c.amount} onChange={(amount) => update(c.service.id, { amount })} error={tried && !parseMoney(c.amount) ? 'Enter the price' : null} />
                 <DateField label="Next payment" value={c.startDate} onChange={(startDate) => update(c.service.id, { startDate })} />
@@ -119,7 +142,7 @@ export function ServicePicker({ data, onClose, onCustom }: { data: AppData; onCl
                       <span className="grow">
                         <span className="row-title">{s.name}</span>
                         <span className="row-sub">
-                          {s.price === null ? s.plan : `${s.plan} · ${formatMoney(s.price)} a month`}
+                          {listLine(s)}
                           {have.has(s.id) ? ' · already added' : ''}
                         </span>
                       </span>

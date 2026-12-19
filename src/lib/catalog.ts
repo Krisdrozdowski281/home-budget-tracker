@@ -56,47 +56,54 @@ export interface Service {
   price: Pence | null;
   plan: string;
   categoryId: string;
+  /** Plans to choose from. The one named in `plan` is picked first. */
+  plans?: Plan[];
+}
+
+export interface Plan {
+  name: string;
+  price: Pence;
 }
 
 /**
  * Popular UK subscriptions. Prices are typical monthly prices (most were checked in
- * December 2026) and only fill the form; everyone confirms or changes them before saving.
+ * November and December 2026; YouTube Premium Lite, Student and Family, Google One and Tidal are estimates) and only fill the form; everyone confirms or changes them before saving.
  */
 export const SERVICES: Service[] = [
-  { id: 'netflix', name: 'Netflix', group: 'Video & TV', logo: 'netflix', price: 1399, plan: 'Standard', categoryId: 'subscriptions' },
-  { id: 'disneyplus', name: 'Disney+', group: 'Video & TV', logo: null, letters: 'D+', color: '#0B1C6B', price: 1199, plan: 'Standard', categoryId: 'subscriptions' },
-  { id: 'amazonprime', name: 'Amazon Prime', group: 'Video & TV', logo: 'amazonprime', price: 899, plan: 'Monthly, includes Prime Video', categoryId: 'subscriptions' },
-  { id: 'primevideo', name: 'Prime Video', group: 'Video & TV', logo: 'primevideo', price: 799, plan: 'Prime Video only', categoryId: 'subscriptions' },
-  { id: 'hbomax', name: 'HBO Max', group: 'Video & TV', logo: 'hbomax', price: 999, plan: 'Standard', categoryId: 'subscriptions' },
+  { id: 'netflix', name: 'Netflix', group: 'Video & TV', logo: 'netflix', price: 1399, plan: 'Standard', categoryId: 'subscriptions', plans: [{ name: 'Standard with ads', price: 799 }, { name: 'Standard', price: 1399 }, { name: 'Premium', price: 2099 }] },
+  { id: 'disneyplus', name: 'Disney+', group: 'Video & TV', logo: null, letters: 'D+', color: '#0B1C6B', price: 1199, plan: 'Standard', categoryId: 'subscriptions', plans: [{ name: 'Standard with ads', price: 699 }, { name: 'Standard', price: 1199 }, { name: 'Premium', price: 1599 }] },
+  { id: 'amazonprime', name: 'Amazon Prime', group: 'Video & TV', logo: 'amazonprime', price: 899, plan: 'Monthly, includes Prime Video', categoryId: 'subscriptions', plans: [{ name: 'Monthly, includes Prime Video', price: 899 }, { name: 'Prime with ad-free Prime Video', price: 1198 }, { name: 'Prime Student or 18-24', price: 449 }] },
+  { id: 'primevideo', name: 'Prime Video', group: 'Video & TV', logo: 'primevideo', price: 799, plan: 'Prime Video only', categoryId: 'subscriptions', plans: [{ name: 'Prime Video only', price: 799 }, { name: 'Prime Video only, ad-free', price: 898 }] },
+  { id: 'hbomax', name: 'HBO Max', group: 'Video & TV', logo: 'hbomax', price: 999, plan: 'Standard', categoryId: 'subscriptions', plans: [{ name: 'Basic with ads', price: 499 }, { name: 'Standard with ads', price: 599 }, { name: 'Standard', price: 999 }, { name: 'Premium', price: 1499 }] },
   { id: 'appletv', name: 'Apple TV', group: 'Video & TV', logo: 'appletv', price: 999, plan: 'Monthly', categoryId: 'subscriptions' },
-  { id: 'youtube', name: 'YouTube Premium', group: 'Video & TV', logo: 'youtube', price: 1299, plan: 'Individual', categoryId: 'subscriptions' },
-  { id: 'now', name: 'NOW', group: 'Video & TV', logo: 'now', price: 799, plan: 'Entertainment', categoryId: 'subscriptions' },
-  { id: 'paramountplus', name: 'Paramount+', group: 'Video & TV', logo: 'paramountplus', price: 999, plan: 'Standard', categoryId: 'subscriptions' },
+  { id: 'youtube', name: 'YouTube Premium', group: 'Video & TV', logo: 'youtube', price: 1299, plan: 'Individual', categoryId: 'subscriptions', plans: [{ name: 'Lite', price: 499 }, { name: 'Student', price: 749 }, { name: 'Individual', price: 1299 }, { name: 'Family', price: 1999 }] },
+  { id: 'now', name: 'NOW', group: 'Video & TV', logo: 'now', price: 799, plan: 'Entertainment', categoryId: 'subscriptions', plans: [{ name: 'Entertainment', price: 799 }, { name: 'Entertainment + HBO Max', price: 999 }, { name: 'Cinema', price: 999 }, { name: 'Sports', price: 3499 }] },
+  { id: 'paramountplus', name: 'Paramount+', group: 'Video & TV', logo: 'paramountplus', price: 999, plan: 'Standard', categoryId: 'subscriptions', plans: [{ name: 'Basic with ads', price: 599 }, { name: 'Standard', price: 999 }, { name: 'Premium', price: 1299 }] },
   { id: 'sky', name: 'Sky TV', group: 'Video & TV', logo: 'sky', price: null, plan: 'Price depends on your package', categoryId: 'subscriptions' },
   { id: 'itvx', name: 'ITVX Premium', group: 'Video & TV', logo: 'itvx', price: 599, plan: 'Monthly', categoryId: 'subscriptions' },
-  { id: 'dazn', name: 'DAZN', group: 'Video & TV', logo: 'dazn', price: 2599, plan: 'Monthly flex', categoryId: 'subscriptions' },
-  { id: 'crunchyroll', name: 'Crunchyroll', group: 'Video & TV', logo: 'crunchyroll', price: 499, plan: 'Fan', categoryId: 'subscriptions' },
+  { id: 'dazn', name: 'DAZN', group: 'Video & TV', logo: 'dazn', price: 2599, plan: 'Monthly flex', categoryId: 'subscriptions', plans: [{ name: 'Monthly flex', price: 2599 }, { name: 'Annual, paid monthly', price: 1599 }] },
+  { id: 'crunchyroll', name: 'Crunchyroll', group: 'Video & TV', logo: 'crunchyroll', price: 599, plan: 'Fan', categoryId: 'subscriptions', plans: [{ name: 'Fan', price: 599 }, { name: 'Mega Fan', price: 699 }] },
   { id: 'tvlicence', name: 'TV Licence', group: 'Video & TV', logo: null, letters: 'TV', color: '#1D1D1B', price: null, plan: 'Enter your monthly payment', categoryId: 'other-bills' },
 
-  { id: 'spotify', name: 'Spotify Premium', group: 'Music & audio', logo: 'spotify', price: 1299, plan: 'Individual', categoryId: 'subscriptions' },
-  { id: 'applemusic', name: 'Apple Music', group: 'Music & audio', logo: 'applemusic', price: 1199, plan: 'Individual', categoryId: 'subscriptions' },
-  { id: 'youtubemusic', name: 'YouTube Music', group: 'Music & audio', logo: 'youtubemusic', price: 1199, plan: 'Individual', categoryId: 'subscriptions' },
-  { id: 'amazonmusic', name: 'Amazon Music Unlimited', group: 'Music & audio', logo: 'amazonmusic', price: 1099, plan: 'Individual', categoryId: 'subscriptions' },
-  { id: 'tidal', name: 'TIDAL', group: 'Music & audio', logo: 'tidal', price: 1099, plan: 'Individual', categoryId: 'subscriptions' },
-  { id: 'deezer', name: 'Deezer', group: 'Music & audio', logo: 'deezer', price: 1199, plan: 'Premium', categoryId: 'subscriptions' },
+  { id: 'spotify', name: 'Spotify', group: 'Music & audio', logo: 'spotify', price: 1299, plan: 'Individual', categoryId: 'subscriptions', plans: [{ name: 'Student', price: 599 }, { name: 'Individual', price: 1299 }, { name: 'Duo', price: 1799 }, { name: 'Family', price: 2199 }] },
+  { id: 'applemusic', name: 'Apple Music', group: 'Music & audio', logo: 'applemusic', price: 1199, plan: 'Individual', categoryId: 'subscriptions', plans: [{ name: 'Student', price: 599 }, { name: 'Individual', price: 1199 }, { name: 'Family', price: 1999 }] },
+  { id: 'youtubemusic', name: 'YouTube Music', group: 'Music & audio', logo: 'youtubemusic', price: 1199, plan: 'Individual', categoryId: 'subscriptions', plans: [{ name: 'Student', price: 549 }, { name: 'Individual', price: 1199 }, { name: 'Family', price: 1799 }] },
+  { id: 'amazonmusic', name: 'Amazon Music Unlimited', group: 'Music & audio', logo: 'amazonmusic', price: 1199, plan: 'Individual', categoryId: 'subscriptions', plans: [{ name: 'Individual, Prime member', price: 1099 }, { name: 'Individual', price: 1199 }, { name: 'Family', price: 1999 }, { name: 'Student', price: 599 }] },
+  { id: 'tidal', name: 'TIDAL', group: 'Music & audio', logo: 'tidal', price: 1099, plan: 'Individual', categoryId: 'subscriptions', plans: [{ name: 'Individual', price: 1099 }, { name: 'Family', price: 1699 }] },
+  { id: 'deezer', name: 'Deezer', group: 'Music & audio', logo: 'deezer', price: 1199, plan: 'Premium', categoryId: 'subscriptions', plans: [{ name: 'Student', price: 599 }, { name: 'Premium', price: 1199 }, { name: 'Duo', price: 1599 }, { name: 'Family', price: 1999 }] },
   { id: 'audible', name: 'Audible', group: 'Music & audio', logo: 'audible', price: 899, plan: 'Premium Plus', categoryId: 'subscriptions' },
 
-  { id: 'chatgpt', name: 'ChatGPT Plus', group: 'AI', logo: 'openai', price: 1999, plan: 'Plus', categoryId: 'subscriptions' },
-  { id: 'claude', name: 'Claude Pro', group: 'AI', logo: 'claude', price: 2000, plan: 'Pro', categoryId: 'subscriptions' },
-  { id: 'gemini', name: 'Google AI Pro', group: 'AI', logo: 'gemini', price: 1899, plan: 'Gemini, with 5 TB storage', categoryId: 'subscriptions' },
+  { id: 'chatgpt', name: 'ChatGPT', group: 'AI', logo: 'openai', price: 1999, plan: 'Plus', categoryId: 'subscriptions', plans: [{ name: 'Go', price: 699 }, { name: 'Plus', price: 1999 }, { name: 'Pro 100', price: 8890 }, { name: 'Pro 200', price: 20000 }] },
+  { id: 'claude', name: 'Claude', group: 'AI', logo: 'claude', price: 2000, plan: 'Pro', categoryId: 'subscriptions', plans: [{ name: 'Pro', price: 2000 }, { name: 'Max', price: 11999 }, { name: 'Ultra', price: 24999 }] },
+  { id: 'gemini', name: 'Google AI', group: 'AI', logo: 'gemini', price: 1899, plan: 'AI Pro', categoryId: 'subscriptions', plans: [{ name: 'AI Plus', price: 449 }, { name: 'AI Pro', price: 1899 }, { name: 'AI Ultra', price: 18999 }] },
   { id: 'perplexity', name: 'Perplexity Pro', group: 'AI', logo: 'perplexity', price: 2000, plan: 'Pro', categoryId: 'subscriptions' },
   { id: 'copilot', name: 'Microsoft Copilot Pro', group: 'AI', logo: 'copilot', price: 1899, plan: 'Pro', categoryId: 'subscriptions' },
   { id: 'midjourney', name: 'Midjourney', group: 'AI', logo: 'midjourney', price: 800, plan: 'Basic', categoryId: 'subscriptions' },
   { id: 'githubcopilot', name: 'GitHub Copilot', group: 'AI', logo: 'githubcopilot', price: 800, plan: 'Pro', categoryId: 'subscriptions' },
 
-  { id: 'icloud', name: 'iCloud+', group: 'Cloud & apps', logo: 'icloud', price: 99, plan: '50 GB', categoryId: 'subscriptions' },
-  { id: 'googleone', name: 'Google One', group: 'Cloud & apps', logo: 'googleone', price: 179, plan: '100 GB', categoryId: 'subscriptions' },
-  { id: 'microsoft365', name: 'Microsoft 365', group: 'Cloud & apps', logo: 'microsoft', price: 899, plan: 'Personal', categoryId: 'subscriptions' },
+  { id: 'icloud', name: 'iCloud+', group: 'Cloud & apps', logo: 'icloud', price: 99, plan: '50 GB', categoryId: 'subscriptions', plans: [{ name: '50 GB', price: 99 }, { name: '200 GB', price: 299 }, { name: '2 TB', price: 899 }, { name: '6 TB', price: 2699 }, { name: '12 TB', price: 5499 }] },
+  { id: 'googleone', name: 'Google One', group: 'Cloud & apps', logo: 'googleone', price: 159, plan: '100 GB', categoryId: 'subscriptions', plans: [{ name: '100 GB', price: 159 }, { name: '200 GB', price: 249 }, { name: '2 TB', price: 799 }] },
+  { id: 'microsoft365', name: 'Microsoft 365', group: 'Cloud & apps', logo: 'microsoft', price: 849, plan: 'Personal', categoryId: 'subscriptions', plans: [{ name: 'Personal', price: 849 }, { name: 'Family', price: 1049 }] },
   { id: 'dropbox', name: 'Dropbox', group: 'Cloud & apps', logo: 'dropbox', price: 999, plan: 'Plus', categoryId: 'subscriptions' },
   { id: 'adobe', name: 'Adobe Creative Cloud', group: 'Cloud & apps', logo: 'adobe', price: null, plan: 'Price depends on your plan', categoryId: 'subscriptions' },
   { id: 'canva', name: 'Canva Pro', group: 'Cloud & apps', logo: 'canva', price: 1099, plan: 'Pro', categoryId: 'subscriptions' },
@@ -104,8 +111,8 @@ export const SERVICES: Service[] = [
   { id: 'nordvpn', name: 'NordVPN', group: 'Cloud & apps', logo: 'nordvpn', price: 1199, plan: 'Monthly', categoryId: 'subscriptions' },
   { id: 'duolingo', name: 'Duolingo Super', group: 'Cloud & apps', logo: 'duolingo', price: 1299, plan: 'Monthly', categoryId: 'subscriptions' },
 
-  { id: 'xbox', name: 'Xbox Game Pass', group: 'Gaming', logo: 'xbox', price: null, plan: 'Price depends on your tier', categoryId: 'subscriptions' },
-  { id: 'playstation', name: 'PlayStation Plus', group: 'Gaming', logo: 'playstation', price: 699, plan: 'Essential', categoryId: 'subscriptions' },
+  { id: 'xbox', name: 'Xbox Game Pass', group: 'Gaming', logo: 'xbox', price: 1699, plan: 'Ultimate', categoryId: 'subscriptions', plans: [{ name: 'Essential', price: 699 }, { name: 'Premium', price: 1099 }, { name: 'Ultimate', price: 1699 }, { name: 'PC Game Pass', price: 1099 }] },
+  { id: 'playstation', name: 'PlayStation Plus', group: 'Gaming', logo: 'playstation', price: 799, plan: 'Essential', categoryId: 'subscriptions', plans: [{ name: 'Essential', price: 799 }, { name: 'Extra', price: 1199 }, { name: 'Premium', price: 1499 }] },
   { id: 'nintendo', name: 'Nintendo Switch Online', group: 'Gaming', logo: 'nintendo', price: 349, plan: 'Individual', categoryId: 'subscriptions' },
 
   { id: 'bt', name: 'BT Broadband', group: 'Broadband & phone', logo: 'bt', price: null, plan: 'Enter your monthly price', categoryId: 'broadband' },

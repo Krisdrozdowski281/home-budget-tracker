@@ -17,8 +17,9 @@ No account, no bank connection, no ads, no server: everything is stored on the d
   other bills, insurance, petrol, car parking, fines, transport, groceries, takeaway, shopping, subscriptions, health and other.
   Income: salary, benefits, side income, refunds, gifts. Add your own, rename, recolour or hide any of them.
 - **Subscriptions from a list** of about 50 popular UK services with their logos: Netflix, Disney+, Amazon Prime, Prime Video,
-  Apple TV, YouTube Premium, NOW, Spotify, Apple Music, ChatGPT, Claude, Gemini, iCloud+, Microsoft 365, Xbox, PlayStation,
-  BT, Virgin Media, Sky and more. Tick the ones you pay for, check the price and the next payment date, done.
+  HBO Max, Apple TV, YouTube Premium, NOW, Spotify, Apple Music, ChatGPT, Claude, Gemini, iCloud+, Microsoft 365, Xbox, PlayStation,
+  BT, Virgin Media, Sky and more. Tick the ones you pay for, pick your plan (for example Netflix with ads, Standard or Premium),
+  check the price and the next payment date, done.
 - **Regular payments** (bills, subscriptions and income such as your pay) repeat weekly, monthly or yearly and add themselves
   to your entries when they are due. Pause, change or stop them any time; past entries stay.
 - **Overview** of the month: what is left, bills still due, where the money went, what is due next, and recent entries.
